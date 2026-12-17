@@ -39,10 +39,12 @@ struct PeekAddressTests {
         #expect(PeekAddress.sidebarShows(peek: nil, showToolbar: false) == nil)
     }
 
-    @Test(.bug("https://github.com/VictorKildahl/cra/issues/648"))
-    func aPeekInTheFieldOffersOnlyCopyLink() {
+    @Test(.bug("https://github.com/VictorKildahl/cra/issues/1891"))
+    func aPeekInTheFieldOffersTheTabsAccessories() {
         let all = ToolbarComposition.urlFieldAccessories(pinnedExtensions: ["ublock"], fieldWidth: 300)
         #expect(all.contains(.extensions) && all.contains(.pinnedExtension("ublock")))
-        #expect(PeekAddress.fieldAccessories(all) == [.copyURL])
+        // As in Arc: the pins, Copy Link and the Site Control Center, acting on the Peek's page.
+        #expect(PeekAddress.fieldAccessories(all) == all)
+        #expect(PeekAddress.fieldAccessories(all).contains(.extensions))
     }
 }

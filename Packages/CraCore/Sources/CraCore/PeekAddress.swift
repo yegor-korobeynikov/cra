@@ -41,10 +41,12 @@ public enum PeekAddress {
         showToolbar ? nil : peek
     }
 
-    /// The field's accessories while it shows a Peek: Copy Link, which copies the Peek's address.
-    /// Pinned extensions and the Site Control Center act on the tab's page, so they wait for the Peek
-    /// to go rather than act on a page the field doesn't show.
+    /// The field's accessories while it shows a Peek: the tab's, each acting on the Peek's page, as Arc 1.174's
+    /// do (GitHub #1891, the reporter's Arc screenshot): its pinned extensions run on it, Copy Link copies its
+    /// address and the Site Control Center is its site's. Before, only Copy Link showed (#648), so a Peek's site
+    /// had no extensions and no site settings until it was opened as a tab. Reader (Cra's own, #1202) is for the
+    /// tab's page and stays out.
     public static func fieldAccessories(_ items: [ToolbarComposition.Item]) -> [ToolbarComposition.Item] {
-        items.filter { $0 == .copyURL }
+        items.filter { if case .reader = $0 { return false } else { return true } }
     }
 }
